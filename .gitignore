@@ -134,3 +134,7 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+# Local website template and specification files
+BSFIK-website-template.jsx
+BSFIK-website-spec.docx
