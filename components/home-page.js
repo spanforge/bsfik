@@ -7,7 +7,7 @@ import { ArrowRight, Mail, Menu, MessageCircle, X } from "lucide-react";
 const nav = [
   ["About", "#about"],
   ["Our work", "#work"],
-  ["The book", "#book"],
+  ["Books", "#books"],
   ["Traditions", "#traditions"],
   ["Contribute", "#support"],
   ["Contact", "#contact"],
@@ -107,7 +107,7 @@ export default function HomePage() {
             <p className="eyebrow">Bala Srinivasan Foundation for Indic Knowledge</p>
             <h1>Knowledge that was<br />built to be <em>lived</em>,<br />not shelved.</h1>
             <div className="hero-intro"><Danda large /><p>We publish, translate and teach the Indic intellectual traditions — from Vedānta to Sangam poetics — so they remain usable, not just remembered.</p></div>
-            <div className="actions"><a className="button primary" href="#book">Book coming August 15 <ArrowRight size={16} /></a><a className="button ghost" href="#about">About the Foundation</a></div>
+            <div className="actions"><a className="button primary" href="/books">Read today’s chapter <ArrowRight size={16} /></a><a className="button ghost" href="#about">About the Foundation</a></div>
           </div>
           <figure className="diya-photo">
             <Image
@@ -143,16 +143,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="book" className="section book-section">
+      <section id="books" className="section book-section">
         <div className="container book-grid">
-          <Reveal className="book-stage"><div className="book-cover"><span>WHY EVERY<br />LIFE NEEDS<br />A GURU</span><small>Bala Srinivasan Foundation<br />for Indic Knowledge</small></div></Reveal>
+          <Reveal className="book-stage"><div className="book-cover what-remains-cover"><small>A 31-day reading journey</small><span>WHAT<br />REMAINS?</span><em>Career wisdom from<br />Bhaja Govindam</em><small>Bala Srinivasan Foundation<br />for Indic Knowledge</small></div></Reveal>
           <Reveal>
-            <p className="eyebrow gold">Founding publication</p><h2>Why Every Life<br />Needs a Guru</h2>
-            <p className="book-copy">Twenty-one chapters exploring why the guru-shishya relationship remains relevant in an age of abundant information — and what that relationship truly asks of both teacher and student. Written in four parts, with an epilogue and a working Sanskrit glossary.</p>
-            <div className="coming-soon" role="status">
-              <span>Coming soon</span>
-              <strong>Launching August 15, 2026</strong>
-            </div>
+            <p className="eyebrow gold">Now publishing · one chapter each day</p><h2>What Remains?</h2>
+            <p className="book-copy">What can an eighth-century hymn teach us about a twenty-first-century career? Across 31 daily chapters, <em>Bhaja Govindam</em> becomes a clear-eyed guide to work, ambition, identity and the judgment that remains when a role changes.</p>
+            <div className="actions"><a className="button book-button" href="/books">Begin with Chapter One <ArrowRight size={16} /></a></div>
           </Reveal>
         </div>
       </section>
