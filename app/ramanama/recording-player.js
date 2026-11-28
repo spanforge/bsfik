@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -51,11 +51,12 @@ export function RecordingProvider({ children }) {
   function play(next, control) {
     const element = audio.current;
     returning.current = control ?? returning.current;
-    if (track?.id !== next.id) {
+    if (track?.url !== next.url) {
       setTrack(next);
       setTime(0);
       setDuration(0);
       setPlaying(false);
+      element.loop = false;
       element.src = next.url;
     }
     setFailed(false);
@@ -91,9 +92,11 @@ export function RecordingProvider({ children }) {
         <div className="rn-mini-details" id="rama-recording-details" hidden={!expanded}>
           <label>Seek <input type="range" min={0} max={duration || 1} step="0.1" value={Math.min(time, duration)} disabled={!duration} onChange={(event) => { audio.current.currentTime = Number(event.target.value); }} /></label>
           <small>{Math.floor(time / 60)}:{String(Math.floor(time % 60)).padStart(2, "0")} / {Math.floor(duration / 60)}:{String(Math.floor(duration % 60)).padStart(2, "0")}</small>
-          <label>Speed <select defaultValue="1" onChange={(event) => { audio.current.playbackRate = Number(event.target.value); }}><option value="0.75">0.75?</option><option value="1">1?</option><option value="1.25">1.25?</option></select></label>
-          <label><input type="checkbox" onChange={(event) => { audio.current.loop = event.target.checked; }} />Repeat</label>
-          <a href={"/ramanama/listen/" + track.id}>Credit and offline options</a>
+          <label>Speed <select defaultValue="1" onChange={(event) => { audio.current.playbackRate = Number(event.target.value); }}><option value="0.75">0.75&times;</option><option value="1">1&times;</option><option value="1.25">1.25&times;</option></select></label>
+          {track.external ? <a href={track.sourceUrl}>Publisher page</a> : <>
+            <label key={track.id}><input type="checkbox" onChange={(event) => { audio.current.loop = event.target.checked; }} />Repeat</label>
+            <a href={"/ramanama/listen/" + track.id}>Credit and offline options</a>
+          </>}
         </div>
         {duration > 0 && <progress className="rn-mini-progress" aria-label="Playback progress" max={duration} value={time} />}
       </aside>}

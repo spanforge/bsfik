@@ -7,7 +7,7 @@ const policy = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "connect-src 'self'" + (development ? " ws:" : ""),
-  "media-src 'self' blob:",
+  "media-src 'self' blob: https://www.sanatan.org https://divinechants.org https://sairhythms.sathyasai.org https://d1qsxla1p9s5sy.cloudfront.net https://wahiduddin.net",
   "frame-src https://www.youtube-nocookie.com",
   "object-src 'none'",
   "base-uri 'self'",

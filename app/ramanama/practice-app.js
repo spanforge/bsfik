@@ -705,6 +705,7 @@ function closeMedia(event, close) {
 }
 
 function Listen() {
+  const recording = useRecording();
   const [visibleCounts, setVisibleCounts] = useState({});
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("");
@@ -712,7 +713,7 @@ function Listen() {
   return <div className="rn-editorial rn-media-library">
     <Heading title="Listen">Chants, bhajans and recitations from the Rama tradition.</Heading>
     <FeaturedRecording />
-    <p className="rn-media-note">External recordings open at the publisher. Recordings available in the Rama Nama player have a credit and licence on their detail page.</p>
+    <p className="rn-media-note">Catalogue recordings stream from their publishers and require an internet connection.</p>
     <div className="rn-actions">
       {["Chant with the Masters", "Daily Rama Nama", "Hanuman Bhakti", "Bhajans and Kirtans"].map((title) => <button key={title} className="rn-btn" onClick={() => setFilter(title)}>{title}</button>)}
       <a href="#classical-devotion" className="rn-btn">Classical Devotion</a>
@@ -723,11 +724,17 @@ function Listen() {
       <h2>{title}</h2>
       {source && <a href={source} className="rn-media-link">Browse the publisher catalogue</a>}
       <div className="rn-grid rn-media-grid">
-        {items.slice(0, visibleCounts[title] ?? 8).map((item) => <article className="rn-media-card" id={item.id} key={item.mp3}>
+        {items.slice(0, visibleCounts[title] ?? 8).map((item) => {
+          const playing = recording.track?.url === item.mp3 && recording.playing;
+          return <article className="rn-media-card" id={item.id} key={item.mp3}>
           <h3>{item.title}</h3><small>{[item.format, item.duration, item.credit].filter(Boolean).join(" ? ")}</small>
           {item.words && <p className="rn-recording-words">{item.words}</p>}
-          <div className="rn-actions"><a className="rn-btn" href={item.page}>Listen at source</a>{item.mantra && <Link to={"mantras/" + item.mantra} className="rn-media-link">Mantra meaning</Link>}</div>
-        </article>)}
+          <div className="rn-actions"><button className="rn-btn rn-primary" aria-label={(playing ? "Pause " : "Play ") + item.title} onClick={(event) => {
+            if (playing) recording.pause();
+            else recording.play({ id: item.id ?? item.mp3, title: item.title, voice: item.credit, url: item.mp3, sourceUrl: item.page, external: true }, event.currentTarget);
+          }}>{playing ? "Pause" : "Play"}</button><a className="rn-media-link" href={item.page}>Publisher page</a>{item.mantra && <Link to={"mantras/" + item.mantra} className="rn-media-link">Mantra meaning</Link>}</div>
+        </article>;
+        })}
       </div>
       {(visibleCounts[title] ?? 8) < items.length && <button className="rn-btn rn-more-recordings" onClick={() => setVisibleCounts((counts) => ({ ...counts, [title]: (counts[title] ?? 8) + 16 }))}>Show more in {title}</button>}
     </section>)}
