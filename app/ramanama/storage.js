@@ -1,5 +1,5 @@
 ﻿export const preferences = { theme: "system", comfort: false, vibration: false, sound: false, history: false, mantra: "sri-rama-jaya-rama" };
-export const initial = { revision: 0, active: null, history: [], journal: [], routine: null, checks: {}, geetavali: null };
+export const initial = { revision: 0, active: null, history: [], journal: [], routine: null, checks: {}, geetavali: null, bookmarks: {}, journeys: {}, favourites: {}, readingStatus: {} };
 export const routine = [
   { id: "waking", name: "Waking", time: "07:00", target: 11, enabled: true },
   { id: "morning", name: "Morning japa", time: "08:00", target: 108, enabled: true },
@@ -60,15 +60,18 @@ const string = (value, size = 10000) => typeof value === "string" && value.lengt
 const integer = (value, max = Number.MAX_SAFE_INTEGER) => Number.isSafeInteger(value) && value >= 0 && value <= max;
 const date = (value) => string(value, 10) && /^\d{4}-\d{2}-\d{2}$/.test(value);
 export function validateBackup(input, mantras) {
-  if (!object(input) || input.version !== 1 || !object(input.data)) throw Error("Choose a valid Rama Nama backup.");
-  const { history, journal, routine: items, checks, geetavali } = input.data;
+  if (!object(input) || ![1, 2].includes(input.version) || !object(input.data)) throw Error("Choose a valid Rama Nama backup.");
+  const { history, journal, routine: items, checks, geetavali, bookmarks = {}, journeys = {}, favourites = {}, readingStatus = {} } = input.data;
   const valid = Array.isArray(history) && history.every((row) => object(row) && string(row.id, 100) && date(row.date) && string(row.zone, 100) && integer(row.started) && integer(row.ended) && integer(row.ms) && integer(row.count) && integer(row.target) && ["count", "timer", "continuous"].includes(row.mode) && mantras.some((mantra) => mantra.slug === row.mantra) && typeof row.completed === "boolean")
     && Array.isArray(journal) && journal.every((row) => object(row) && string(row.id, 100) && date(row.date) && string(row.title, 120) && string(row.content) && integer(row.updated))
     && (items === null || (Array.isArray(items) && items.every((row) => object(row) && string(row.id, 100) && string(row.name, 80) && string(row.time, 5) && /^([01]\d|2[0-3]):[0-5]\d$/.test(row.time) && integer(row.target, 100000) && typeof row.enabled === "boolean")))
     && object(checks) && Object.entries(checks).every(([key, value]) => string(key, 120) && typeof value === "boolean")
     && (geetavali == null || (object(geetavali) && (geetavali.last === null || integer(geetavali.last, 6)) && Array.isArray(geetavali.finished) && geetavali.finished.every((talk) => integer(talk, 6))));
-  if (!valid) throw Error("This backup contains invalid practice records.");
+  const validReading = object(bookmarks) && Object.entries(bookmarks).every(([id, value]) => /^RN\d{3}$/.test(id) && value === true) && object(journeys) && Object.entries(journeys).every(([id, days]) => /^[a-z0-9-]{1,100}$/.test(id) && Array.isArray(days) && days.every((day) => integer(day, 108)));
+  const validFavourites = object(favourites) && Object.entries(favourites).every(([id, value]) => /^[a-z0-9-]{1,100}$/.test(id) && value === true);
+  const validStatus = object(readingStatus) && Object.entries(readingStatus).every(([id, value]) => /^RN\d{3}$/.test(id) && ["reading", "read"].includes(value));
+  if (!valid || !validReading || !validFavourites || !validStatus) throw Error("This backup contains invalid practice records.");
   const unique = (rows) => [...new Map(rows.map((row) => [row.id, row])).values()];
-  return { history: unique(history), journal: unique(journal), routine: items && unique(items), checks, ...(geetavali !== undefined && { geetavali: geetavali && { last: geetavali.last, finished: [...new Set(geetavali.finished)] } }) };
+  return { history: unique(history), journal: unique(journal), routine: items && unique(items), checks, bookmarks, journeys, favourites, readingStatus, ...(geetavali !== undefined && { geetavali: geetavali && { last: geetavali.last, finished: [...new Set(geetavali.finished)] } }) };
 }
 

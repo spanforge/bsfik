@@ -21,7 +21,7 @@ const graceChant = (title, file) => ({
 
 const coreAudioGroups = [
   {
-    title: "Archival guru recordings",
+    title: "Chant with the Masters",
     recordings: [
       {
         id: "swami-ramdas-ram-nam", mantra: "om-sri-ram", title: "Ram Mantra Chant",
@@ -36,7 +36,7 @@ const coreAudioGroups = [
     ],
   },
   {
-    title: "Rama Nama chants",
+    title: "Daily Rama Nama",
     recordings: [
       { id: "shriram-jai-ram", mantra: "sri-rama-jaya-rama", words: "Shriram Jai Ram Jai Jai Ram", format: "Chant", duration: "2:00", variant: "This recording uses Shriram for Sri Rama and Jai for Jaya.", starter: true, title: "Shriram Jai Ram Jai Jai Ram", credit: "Sanatan Sanstha", page: "https://www.sanatan.org/en/a/187.html", mp3: "https://www.sanatan.org/audio/chanting/Ram_T.mp3" },
       divineChant("Ram Ram", "R-01-Ram-Ram1", { id: "ram-ram", mantra: "rama-rama", words: "Ram Ram", format: "Sung chant", variant: "A short Ram spelling and pronunciation variant." }),
@@ -50,7 +50,7 @@ const coreAudioGroups = [
     ],
   },
   {
-    title: "Bhajans and kirtan",
+    title: "Bhajans and Kirtans",
     recordings: [
       saiBhajan("Om Sri Ram Jai Ram", "om-sri-ram-jai-ram", { id: "om-sri-ram-bhajan", mantra: "om-sri-ram", words: "Om Sri Ram Jai Ram Jai Jai Ram", format: "Sung bhajan", duration: "2:53", variant: "The song also invokes Sita Ram and Radhey Shyam.", starter: true }),
       saiBhajan("Rama Rama Rama Rama", "rama-rama-rama-rama"),
@@ -59,7 +59,7 @@ const coreAudioGroups = [
     ],
   },
   {
-    title: "Hanuman Chalisa",
+    title: "Hanuman Bhakti",
     recordings: [
       graceChant("Hanuman Chalisa, slow", "01-KrishnaDas-HanumanChalisaSlow"),
       graceChant("Hanuman Chalisa, phrase by phrase", "02-KrishnaDas-HanumanChalisaPhrasebyPhrase"),

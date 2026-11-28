@@ -1,0 +1,698 @@
+[
+  {
+    "id": "rama-hero",
+    "type": "original devotional illustration",
+    "title": "Sri Rama holding a bow in a peaceful setting",
+    "creator": "OpenAI ImageGen for BSFIK",
+    "sourceUrl": null,
+    "exactEdition": null,
+    "rightsOwner": null,
+    "licence": null,
+    "permissionEvidence": "User confirmed artwork review and requested use on the website on 2026-11-28.",
+    "permittedUses": [
+      "local-preview",
+      "host-on-rama-nama"
+    ],
+    "attribution": "Generated for Rama Nama using OpenAI ImageGen",
+    "verificationDate": "2026-11-28",
+    "reviewer": "BSFIK (user confirmation)",
+    "status": "Approved for use on Rama Nama",
+    "alt": "Sri Rama holding a bow in a peaceful setting",
+    "files": [
+      {
+        "path": "/ramanama/artwork/rama-hero-720.avif",
+        "width": 720,
+        "height": 405,
+        "bytes": 27311
+      },
+      {
+        "path": "/ramanama/artwork/rama-hero-720.webp",
+        "width": 720,
+        "height": 405,
+        "bytes": 58336
+      },
+      {
+        "path": "/ramanama/artwork/rama-hero-1200.avif",
+        "width": 1200,
+        "height": 675,
+        "bytes": 70009
+      },
+      {
+        "path": "/ramanama/artwork/rama-hero-1200.webp",
+        "width": 1200,
+        "height": 675,
+        "bytes": 147128
+      },
+      {
+        "path": "/ramanama/artwork/rama-hero-portrait-720.avif",
+        "width": 720,
+        "height": 900,
+        "bytes": 42955
+      },
+      {
+        "path": "/ramanama/artwork/rama-hero-portrait-720.webp",
+        "width": 720,
+        "height": 900,
+        "bytes": 100842
+      },
+      {
+        "path": "/ramanama/artwork/rama-hero-portrait-1200.avif",
+        "width": 1200,
+        "height": 1500,
+        "bytes": 107390
+      },
+      {
+        "path": "/ramanama/artwork/rama-hero-portrait-1200.webp",
+        "width": 1200,
+        "height": 1500,
+        "bytes": 213382
+      }
+    ]
+  },
+  {
+    "id": "hanuman-hero",
+    "type": "original devotional illustration",
+    "title": "Hanuman seated in prayer",
+    "creator": "OpenAI ImageGen for BSFIK",
+    "sourceUrl": null,
+    "exactEdition": null,
+    "rightsOwner": null,
+    "licence": null,
+    "permissionEvidence": "User confirmed artwork review and requested use on the website on 2026-11-28.",
+    "permittedUses": [
+      "local-preview",
+      "host-on-rama-nama"
+    ],
+    "attribution": "Generated for Rama Nama using OpenAI ImageGen",
+    "verificationDate": "2026-11-28",
+    "reviewer": "BSFIK (user confirmation)",
+    "status": "Approved for use on Rama Nama",
+    "alt": "Hanuman seated in prayer",
+    "files": [
+      {
+        "path": "/ramanama/artwork/hanuman-hero-720.avif",
+        "width": 720,
+        "height": 405,
+        "bytes": 31328
+      },
+      {
+        "path": "/ramanama/artwork/hanuman-hero-720.webp",
+        "width": 720,
+        "height": 405,
+        "bytes": 70484
+      },
+      {
+        "path": "/ramanama/artwork/hanuman-hero-1200.avif",
+        "width": 1200,
+        "height": 675,
+        "bytes": 79997
+      },
+      {
+        "path": "/ramanama/artwork/hanuman-hero-1200.webp",
+        "width": 1200,
+        "height": 675,
+        "bytes": 188040
+      }
+    ]
+  },
+  {
+    "id": "library-hero",
+    "type": "original devotional illustration",
+    "title": "Rama, Sita, Lakshmana and Hanuman",
+    "creator": "OpenAI ImageGen for BSFIK",
+    "sourceUrl": null,
+    "exactEdition": null,
+    "rightsOwner": null,
+    "licence": null,
+    "permissionEvidence": "User confirmed artwork review and requested use on the website on 2026-11-28.",
+    "permittedUses": [
+      "local-preview",
+      "host-on-rama-nama"
+    ],
+    "attribution": "Generated for Rama Nama using OpenAI ImageGen",
+    "verificationDate": "2026-11-28",
+    "reviewer": "BSFIK (user confirmation)",
+    "status": "Approved for use on Rama Nama",
+    "alt": "Rama, Sita, Lakshmana and Hanuman",
+    "files": [
+      {
+        "path": "/ramanama/artwork/library-hero-720.avif",
+        "width": 720,
+        "height": 405,
+        "bytes": 37104
+      },
+      {
+        "path": "/ramanama/artwork/library-hero-720.webp",
+        "width": 720,
+        "height": 405,
+        "bytes": 82986
+      },
+      {
+        "path": "/ramanama/artwork/library-hero-1200.avif",
+        "width": 1200,
+        "height": 675,
+        "bytes": 89980
+      },
+      {
+        "path": "/ramanama/artwork/library-hero-1200.webp",
+        "width": 1200,
+        "height": 675,
+        "bytes": 211864
+      }
+    ]
+  },
+  {
+    "id": "rama-hanuman",
+    "type": "original devotional illustration",
+    "title": "Hanuman offering reverence to Sri Rama",
+    "creator": "OpenAI ImageGen for BSFIK",
+    "sourceUrl": null,
+    "exactEdition": null,
+    "rightsOwner": null,
+    "licence": null,
+    "permissionEvidence": "User confirmed artwork review and requested use on the website on 2026-11-28.",
+    "permittedUses": [
+      "local-preview",
+      "host-on-rama-nama"
+    ],
+    "attribution": "Generated for Rama Nama using OpenAI ImageGen",
+    "verificationDate": "2026-11-28",
+    "reviewer": "BSFIK (user confirmation)",
+    "status": "Approved for use on Rama Nama",
+    "alt": "Hanuman offering reverence to Sri Rama",
+    "files": [
+      {
+        "path": "/ramanama/artwork/rama-hanuman-720.avif",
+        "width": 720,
+        "height": 405,
+        "bytes": 29830
+      },
+      {
+        "path": "/ramanama/artwork/rama-hanuman-720.webp",
+        "width": 720,
+        "height": 405,
+        "bytes": 65908
+      },
+      {
+        "path": "/ramanama/artwork/rama-hanuman-1200.avif",
+        "width": 1200,
+        "height": 675,
+        "bytes": 76536
+      },
+      {
+        "path": "/ramanama/artwork/rama-hanuman-1200.webp",
+        "width": 1200,
+        "height": 675,
+        "bytes": 168630
+      }
+    ]
+  },
+  {
+    "id": "japa-mala",
+    "type": "original devotional illustration",
+    "title": "Tulsi prayer beads on a cream cloth",
+    "creator": "OpenAI ImageGen for BSFIK",
+    "sourceUrl": null,
+    "exactEdition": null,
+    "rightsOwner": null,
+    "licence": null,
+    "permissionEvidence": "User confirmed artwork review and requested use on the website on 2026-11-28.",
+    "permittedUses": [
+      "local-preview",
+      "host-on-rama-nama"
+    ],
+    "attribution": "Generated for Rama Nama using OpenAI ImageGen",
+    "verificationDate": "2026-11-28",
+    "reviewer": "BSFIK (user confirmation)",
+    "status": "Approved for use on Rama Nama",
+    "alt": "Tulsi prayer beads on a cream cloth",
+    "files": [
+      {
+        "path": "/ramanama/artwork/japa-mala-720.avif",
+        "width": 720,
+        "height": 720,
+        "bytes": 22618
+      },
+      {
+        "path": "/ramanama/artwork/japa-mala-720.webp",
+        "width": 720,
+        "height": 720,
+        "bytes": 60184
+      },
+      {
+        "path": "/ramanama/artwork/japa-mala-1200.avif",
+        "width": 1200,
+        "height": 1200,
+        "bytes": 68887
+      },
+      {
+        "path": "/ramanama/artwork/japa-mala-1200.webp",
+        "width": 1200,
+        "height": 1200,
+        "bytes": 136704
+      }
+    ]
+  },
+  {
+    "id": "scripture",
+    "type": "original devotional illustration",
+    "title": "Traditional palm-leaf manuscript",
+    "creator": "OpenAI ImageGen for BSFIK",
+    "sourceUrl": null,
+    "exactEdition": null,
+    "rightsOwner": null,
+    "licence": null,
+    "permissionEvidence": "User confirmed artwork review and requested use on the website on 2026-11-28.",
+    "permittedUses": [
+      "local-preview",
+      "host-on-rama-nama"
+    ],
+    "attribution": "Generated for Rama Nama using OpenAI ImageGen",
+    "verificationDate": "2026-11-28",
+    "reviewer": "BSFIK (user confirmation)",
+    "status": "Approved for use on Rama Nama",
+    "alt": "Traditional palm-leaf manuscript",
+    "files": [
+      {
+        "path": "/ramanama/artwork/scripture-720.avif",
+        "width": 720,
+        "height": 720,
+        "bytes": 8716
+      },
+      {
+        "path": "/ramanama/artwork/scripture-720.webp",
+        "width": 720,
+        "height": 720,
+        "bytes": 18490
+      },
+      {
+        "path": "/ramanama/artwork/scripture-1200.avif",
+        "width": 1200,
+        "height": 1200,
+        "bytes": 23408
+      },
+      {
+        "path": "/ramanama/artwork/scripture-1200.webp",
+        "width": 1200,
+        "height": 1200,
+        "bytes": 47448
+      }
+    ]
+  },
+  {
+    "id": "dharma",
+    "type": "original devotional illustration",
+    "title": "Rama meeting Bharata in the forest",
+    "creator": "OpenAI ImageGen for BSFIK",
+    "sourceUrl": null,
+    "exactEdition": null,
+    "rightsOwner": null,
+    "licence": null,
+    "permissionEvidence": "User confirmed artwork review and requested use on the website on 2026-11-28.",
+    "permittedUses": [
+      "local-preview",
+      "host-on-rama-nama"
+    ],
+    "attribution": "Generated for Rama Nama using OpenAI ImageGen",
+    "verificationDate": "2026-11-28",
+    "reviewer": "BSFIK (user confirmation)",
+    "status": "Approved for use on Rama Nama",
+    "alt": "Rama meeting Bharata in the forest",
+    "files": [
+      {
+        "path": "/ramanama/artwork/dharma-720.avif",
+        "width": 720,
+        "height": 540,
+        "bytes": 43039
+      },
+      {
+        "path": "/ramanama/artwork/dharma-720.webp",
+        "width": 720,
+        "height": 540,
+        "bytes": 104604
+      },
+      {
+        "path": "/ramanama/artwork/dharma-1200.avif",
+        "width": 1200,
+        "height": 900,
+        "bytes": 105684
+      },
+      {
+        "path": "/ramanama/artwork/dharma-1200.webp",
+        "width": 1200,
+        "height": 900,
+        "bytes": 246966
+      }
+    ]
+  },
+  {
+    "id": "kanda-bala",
+    "type": "original devotional illustration",
+    "title": "Vishvamitra speaking with Dasharatha in the royal court",
+    "creator": "OpenAI ImageGen for BSFIK",
+    "sourceUrl": null,
+    "exactEdition": null,
+    "rightsOwner": null,
+    "licence": null,
+    "permissionEvidence": "User confirmed artwork review and requested use on the website on 2026-11-28.",
+    "permittedUses": [
+      "local-preview",
+      "host-on-rama-nama"
+    ],
+    "attribution": "Generated for Rama Nama using OpenAI ImageGen",
+    "verificationDate": "2026-11-28",
+    "reviewer": "BSFIK (user confirmation)",
+    "status": "Approved for use on Rama Nama",
+    "alt": "Vishvamitra speaking with Dasharatha in the royal court",
+    "files": [
+      {
+        "path": "/ramanama/artwork/kanda-bala-720.avif",
+        "width": 720,
+        "height": 540,
+        "bytes": 42846
+      },
+      {
+        "path": "/ramanama/artwork/kanda-bala-720.webp",
+        "width": 720,
+        "height": 540,
+        "bytes": 105130
+      },
+      {
+        "path": "/ramanama/artwork/kanda-bala-1200.avif",
+        "width": 1200,
+        "height": 900,
+        "bytes": 109382
+      },
+      {
+        "path": "/ramanama/artwork/kanda-bala-1200.webp",
+        "width": 1200,
+        "height": 900,
+        "bytes": 263024
+      }
+    ]
+  },
+  {
+    "id": "kanda-ayodhya",
+    "type": "original devotional illustration",
+    "title": "Rama listening to Kaikeyi",
+    "creator": "OpenAI ImageGen for BSFIK",
+    "sourceUrl": null,
+    "exactEdition": null,
+    "rightsOwner": null,
+    "licence": null,
+    "permissionEvidence": "User confirmed artwork review and requested use on the website on 2026-11-28.",
+    "permittedUses": [
+      "local-preview",
+      "host-on-rama-nama"
+    ],
+    "attribution": "Generated for Rama Nama using OpenAI ImageGen",
+    "verificationDate": "2026-11-28",
+    "reviewer": "BSFIK (user confirmation)",
+    "status": "Approved for use on Rama Nama",
+    "alt": "Rama listening to Kaikeyi",
+    "files": [
+      {
+        "path": "/ramanama/artwork/kanda-ayodhya-720.avif",
+        "width": 720,
+        "height": 540,
+        "bytes": 37252
+      },
+      {
+        "path": "/ramanama/artwork/kanda-ayodhya-720.webp",
+        "width": 720,
+        "height": 540,
+        "bytes": 85328
+      },
+      {
+        "path": "/ramanama/artwork/kanda-ayodhya-1200.avif",
+        "width": 1200,
+        "height": 900,
+        "bytes": 90247
+      },
+      {
+        "path": "/ramanama/artwork/kanda-ayodhya-1200.webp",
+        "width": 1200,
+        "height": 900,
+        "bytes": 210880
+      }
+    ]
+  },
+  {
+    "id": "kanda-aranya",
+    "type": "original devotional illustration",
+    "title": "Sita in a woodland clearing",
+    "creator": "OpenAI ImageGen for BSFIK",
+    "sourceUrl": null,
+    "exactEdition": null,
+    "rightsOwner": null,
+    "licence": null,
+    "permissionEvidence": "User confirmed artwork review and requested use on the website on 2026-11-28.",
+    "permittedUses": [
+      "local-preview",
+      "host-on-rama-nama"
+    ],
+    "attribution": "Generated for Rama Nama using OpenAI ImageGen",
+    "verificationDate": "2026-11-28",
+    "reviewer": "BSFIK (user confirmation)",
+    "status": "Approved for use on Rama Nama",
+    "alt": "Sita in a woodland clearing",
+    "files": [
+      {
+        "path": "/ramanama/artwork/kanda-aranya-720.avif",
+        "width": 720,
+        "height": 540,
+        "bytes": 40711
+      },
+      {
+        "path": "/ramanama/artwork/kanda-aranya-720.webp",
+        "width": 720,
+        "height": 540,
+        "bytes": 96146
+      },
+      {
+        "path": "/ramanama/artwork/kanda-aranya-1200.avif",
+        "width": 1200,
+        "height": 900,
+        "bytes": 103970
+      },
+      {
+        "path": "/ramanama/artwork/kanda-aranya-1200.webp",
+        "width": 1200,
+        "height": 900,
+        "bytes": 240676
+      }
+    ]
+  },
+  {
+    "id": "kanda-kishkindha",
+    "type": "original devotional illustration",
+    "title": "Hanuman greeting Rama and Lakshmana",
+    "creator": "OpenAI ImageGen for BSFIK",
+    "sourceUrl": null,
+    "exactEdition": null,
+    "rightsOwner": null,
+    "licence": null,
+    "permissionEvidence": "User confirmed artwork review and requested use on the website on 2026-11-28.",
+    "permittedUses": [
+      "local-preview",
+      "host-on-rama-nama"
+    ],
+    "attribution": "Generated for Rama Nama using OpenAI ImageGen",
+    "verificationDate": "2026-11-28",
+    "reviewer": "BSFIK (user confirmation)",
+    "status": "Approved for use on Rama Nama",
+    "alt": "Hanuman greeting Rama and Lakshmana",
+    "files": [
+      {
+        "path": "/ramanama/artwork/kanda-kishkindha-720.avif",
+        "width": 720,
+        "height": 540,
+        "bytes": 41626
+      },
+      {
+        "path": "/ramanama/artwork/kanda-kishkindha-720.webp",
+        "width": 720,
+        "height": 540,
+        "bytes": 103622
+      },
+      {
+        "path": "/ramanama/artwork/kanda-kishkindha-1200.avif",
+        "width": 1200,
+        "height": 900,
+        "bytes": 108913
+      },
+      {
+        "path": "/ramanama/artwork/kanda-kishkindha-1200.webp",
+        "width": 1200,
+        "height": 900,
+        "bytes": 260444
+      }
+    ]
+  },
+  {
+    "id": "kanda-sundara",
+    "type": "original devotional illustration",
+    "title": "Hanuman presenting Rama’s ring to Sita",
+    "creator": "OpenAI ImageGen for BSFIK",
+    "sourceUrl": null,
+    "exactEdition": null,
+    "rightsOwner": null,
+    "licence": null,
+    "permissionEvidence": "User confirmed artwork review and requested use on the website on 2026-11-28.",
+    "permittedUses": [
+      "local-preview",
+      "host-on-rama-nama"
+    ],
+    "attribution": "Generated for Rama Nama using OpenAI ImageGen",
+    "verificationDate": "2026-11-28",
+    "reviewer": "BSFIK (user confirmation)",
+    "status": "Approved for use on Rama Nama",
+    "alt": "Hanuman presenting Rama’s ring to Sita",
+    "files": [
+      {
+        "path": "/ramanama/artwork/kanda-sundara-720.avif",
+        "width": 720,
+        "height": 540,
+        "bytes": 39685
+      },
+      {
+        "path": "/ramanama/artwork/kanda-sundara-720.webp",
+        "width": 720,
+        "height": 540,
+        "bytes": 92450
+      },
+      {
+        "path": "/ramanama/artwork/kanda-sundara-1200.avif",
+        "width": 1200,
+        "height": 900,
+        "bytes": 102439
+      },
+      {
+        "path": "/ramanama/artwork/kanda-sundara-1200.webp",
+        "width": 1200,
+        "height": 900,
+        "bytes": 231232
+      }
+    ]
+  },
+  {
+    "id": "kanda-yuddha",
+    "type": "original devotional illustration",
+    "title": "Rama and Sita at the coronation in Ayodhya",
+    "creator": "OpenAI ImageGen for BSFIK",
+    "sourceUrl": null,
+    "exactEdition": null,
+    "rightsOwner": null,
+    "licence": null,
+    "permissionEvidence": "User confirmed artwork review and requested use on the website on 2026-11-28.",
+    "permittedUses": [
+      "local-preview",
+      "host-on-rama-nama"
+    ],
+    "attribution": "Generated for Rama Nama using OpenAI ImageGen",
+    "verificationDate": "2026-11-28",
+    "reviewer": "BSFIK (user confirmation)",
+    "status": "Approved for use on Rama Nama",
+    "alt": "Rama and Sita at the coronation in Ayodhya",
+    "files": [
+      {
+        "path": "/ramanama/artwork/kanda-yuddha-720.avif",
+        "width": 720,
+        "height": 540,
+        "bytes": 52002
+      },
+      {
+        "path": "/ramanama/artwork/kanda-yuddha-720.webp",
+        "width": 720,
+        "height": 540,
+        "bytes": 118104
+      },
+      {
+        "path": "/ramanama/artwork/kanda-yuddha-1200.avif",
+        "width": 1200,
+        "height": 900,
+        "bytes": 127610
+      },
+      {
+        "path": "/ramanama/artwork/kanda-yuddha-1200.webp",
+        "width": 1200,
+        "height": 900,
+        "bytes": 292456
+      }
+    ]
+  },
+  {
+    "id": "kanda-uttara",
+    "type": "original devotional illustration",
+    "title": "Sita beside a forest hermitage",
+    "creator": "OpenAI ImageGen for BSFIK",
+    "sourceUrl": null,
+    "exactEdition": null,
+    "rightsOwner": null,
+    "licence": null,
+    "permissionEvidence": "User confirmed artwork review and requested use on the website on 2026-11-28.",
+    "permittedUses": [
+      "local-preview",
+      "host-on-rama-nama"
+    ],
+    "attribution": "Generated for Rama Nama using OpenAI ImageGen",
+    "verificationDate": "2026-11-28",
+    "reviewer": "BSFIK (user confirmation)",
+    "status": "Approved for use on Rama Nama",
+    "alt": "Sita beside a forest hermitage",
+    "files": [
+      {
+        "path": "/ramanama/artwork/kanda-uttara-720.avif",
+        "width": 720,
+        "height": 540,
+        "bytes": 41065
+      },
+      {
+        "path": "/ramanama/artwork/kanda-uttara-720.webp",
+        "width": 720,
+        "height": 540,
+        "bytes": 99670
+      },
+      {
+        "path": "/ramanama/artwork/kanda-uttara-1200.avif",
+        "width": 1200,
+        "height": 900,
+        "bytes": 106842
+      },
+      {
+        "path": "/ramanama/artwork/kanda-uttara-1200.webp",
+        "width": 1200,
+        "height": 900,
+        "bytes": 250646
+      }
+    ]
+  },
+  {
+    "id": "og-ramanama",
+    "type": "original devotional illustration",
+    "title": "Rama Nama, a BSFIK offering, beside a devotional painting of Sri Rama",
+    "creator": "OpenAI ImageGen for BSFIK",
+    "sourceUrl": null,
+    "exactEdition": null,
+    "rightsOwner": null,
+    "licence": null,
+    "permissionEvidence": "User confirmed artwork review and requested use on the website on 2026-11-28.",
+    "permittedUses": [
+      "local-preview",
+      "host-on-rama-nama"
+    ],
+    "attribution": "Generated for Rama Nama using OpenAI ImageGen",
+    "verificationDate": "2026-11-28",
+    "reviewer": "BSFIK (user confirmation)",
+    "status": "Approved for use on Rama Nama",
+    "alt": "Rama Nama, a BSFIK offering, beside a devotional painting of Sri Rama",
+    "files": [
+      {
+        "path": "/ramanama/artwork/og-ramanama.webp",
+        "width": 1200,
+        "height": 630,
+        "bytes": 67276
+      }
+    ]
+  }
+]

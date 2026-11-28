@@ -1,0 +1,29 @@
+﻿name: Rama Nama content and build
+
+on:
+  pull_request:
+    paths:
+      - app/ramanama/**
+      - app/sitemap.js
+      - content/library/**
+      - public/ramanama/**
+      - scripts/check-rama-release.mjs
+      - .github/workflows/rama-release-checks.yml
+      - package*.json
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node scripts/check-rama-release.mjs
+      - run: npm run build

@@ -1,4 +1,5 @@
-﻿import { content, references } from "./content";
+import { enhancementRoutes } from "./enhancements.js";
+﻿import { content, references } from "./content.js";
 
 export const base = "/ramanama";
 export const primary = "sri-rama-jaya-rama";
@@ -45,7 +46,7 @@ export const tracks = [
   },
 ];
 
-export const routes = ["", "chant", "chant/timer", "chant/continuous", "mantras", "listen", "watch", "watch/geetavali-ramayan", "learn", "more", "wisdom", "scriptures", "practice", "sadhana", "journal", "journal/entry", "settings", "settings/backup", "offline", "install", "about", "privacy", ...content.map(({ category, id }) => category + "/" + id), ...mantras.map(({ slug }) => "mantras/" + slug), ...tracks.map(({ id }) => "listen/" + id)];
+export const routes = [...enhancementRoutes, "", "chant", "chant/timer", "chant/continuous", "mantras", "listen", "watch", "watch/geetavali-ramayan", "learn", "more", "wisdom", "scriptures", "practice", "sadhana", "journal", "journal/entry", "settings", "settings/backup", "offline", "install", "about", "privacy", ...content.map(({ category, id }) => category + "/" + id), ...mantras.map(({ slug }) => "mantras/" + slug), ...tracks.map(({ id }) => "listen/" + id)];
 
 
 

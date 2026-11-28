@@ -1,7 +1,7 @@
 ﻿const root = "/ramanama";
 const version = "rama-core-v2-" + new URL(location.href).searchParams.get("v");
-const paths = ["", "/chant", "/chant/timer", "/chant/continuous", "/learn", "/learn/first-chant", "/listen", "/watch", "/watch/geetavali-ramayan", "/listen/tharaka-mantramu", "/listen/rama-coronation-recitation", "/more", "/mantras", "/mantras/rama-rama", "/mantras/sri-rama", "/mantras/sri-rama-jaya-rama", "/mantras/sita-rama", "/mantras/om-sri-ram", "/wisdom", "/scriptures", "/practice", "/sadhana", "/journal", "/journal/entry", "/settings", "/settings/backup", "/offline", "/install", "/about", "/privacy", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/maskable-512.png"].map((path) => root + path);
-const files = [...paths, "/ramanama/lord-rama.webp", "/ramanama/lord-rama-mobile.webp"];
+const paths = ["", "/chant", "/chant/timer", "/chant/continuous", "/learn", "/learn/first-chant", "/listen", "/watch", "/watch/geetavali-ramayan", "/listen/tharaka-mantramu", "/listen/rama-coronation-recitation", "/more", "/mantras", "/mantras/rama-rama", "/mantras/sri-rama", "/mantras/sri-rama-jaya-rama", "/mantras/sita-rama", "/mantras/om-sri-ram", "/wisdom", "/scriptures", "/practice", "/sadhana", "/journal", "/journal/entry", "/settings", "/settings/backup", "/offline", "/install", "/about", "/privacy", "/offering", "/hanuman", "/ramayana", "/masters", "/journeys", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/maskable-512.png"].map((path) => root + path);
+const files = [...paths, "/ramanama/lord-rama.webp", "/ramanama/lord-rama-mobile.webp", ...["rama-hero", "rama-hero-portrait", "hanuman-hero", "library-hero"].flatMap((name) => [720, 1200].flatMap((width) => ["avif", "webp"].map((format) => root + "/artwork/" + name + "-" + width + "." + format)))];
 const indexKey = root + "/offline-index";
 
 async function prepare() {

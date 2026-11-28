@@ -1,6 +1,9 @@
 ﻿"use client";
-import { useEffect, useRef, useState } from "react";
-import { flushSync } from "react-dom";
+import NextLink from "next/link";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { Artwork, DailyOffering, EnhancementScreen, StudyDirectory } from "./enhancement-view";
+import { enhancementRoutes } from "./enhancements";
+import { useRecording } from "./recording-player";
 import { BookOpen, Circle, Flame, Headphones, House, Menu, Settings2, Timer, Infinity as InfinityIcon, RotateCcw, Minus, Maximize, NotebookPen, CalendarDays, Download, ChevronRight, Flower2, Tv } from "lucide-react";
 import { base, mantras, tracks } from "./catalogue";
 import { content } from "./content";
@@ -12,6 +15,7 @@ import "./rama.css";
 
 const nav = [["", "Home", House], ["chant", "Chant", Circle], ["listen", "Listen", Headphones], ["watch", "Watch", Tv], ["learn", "Learn", BookOpen], ["library", "Library", BookOpen], ["more", "More", Menu]];
 const more = [
+  ["Explore", [["watch", "Watch", Tv], ["library", "Library", BookOpen], ["hanuman", "Hanuman", Flower2], ["ramayana", "Ramayana study", BookOpen], ["masters", "Masters", BookOpen], ["journeys", "Learning journeys", BookOpen]]],
   ["Practice", [["mantras", "Mantras", Flower2], ["practice", "Daily Practice", CalendarDays], ["sadhana", "My Sadhana", Circle], ["journal", "Journal", NotebookPen]]],
   ["App settings", [["settings", "Settings", Settings2], ["offline", "Offline library", Download], ["settings/backup", "Backup and restore", Download], ["install", "Install Rama Nama", Download]]],
   ["About", [["about", "About BSFIK", Flame], ["privacy", "Privacy", BookOpen]]],
@@ -131,7 +135,8 @@ export default function PracticeApp({ route, library }) {
     const result = await change((saved) => saved.active?.id === active.id ? finish(saved, saved.active, prefs.history, false) : undefined);
     if (result && !result.active) location.href = url("chant");
   }} />;
-  else if (library) screen = <Library route={route} {...library} />;
+  else if (library) screen = <Library route={route} {...library} state={state} change={change} ready={ready} />;
+  else if (enhancementRoutes.includes(route)) screen = <EnhancementScreen {...{ route, state, change, ready }} />;
   else if (section === "chant") screen = <Chant {...{ route, state, prefs, ready, change, focus, setFocus, setNotice }} />;
   else if (article) screen = <ContentArticle article={article} />;
   else if (section === "mantras") {
@@ -140,7 +145,7 @@ export default function PracticeApp({ route, library }) {
     screen = mantra ? <MantraPage mantra={mantra} /> : <><Heading title="Mantras">Choose a name or invocation for your practice.</Heading><div className="rn-list">{mantras.map(({ name, slug, meaning }) => <Tile key={slug} to={"mantras/" + slug} title={name} icon={Flower2}>{meaning}</Tile>)}</div></>;
   } else if (section === "listen") {
     const track = tracks.find(({ id }) => route === "listen/" + id);
-    screen = track ? <Player track={track} /> : <Listen />;
+    screen = track ? <Player track={track} {...{ state, change, ready }} /> : <Listen />;
   } else if (route === "watch") screen = <Watch progress={state.geetavali} />;
   else if (route === "watch/geetavali-ramayan") screen = <DiscourseSeries progress={state.geetavali} change={change} ready={ready} />;
   else if (route === "learn") screen = <Learn />;
@@ -153,22 +158,22 @@ export default function PracticeApp({ route, library }) {
   else if (route === "settings/backup") screen = <Backup {...{ ready, change, setNotice }} />;
   else if (route === "offline") screen = <><Heading title="Offline library">{offline ? "Core practice is ready offline." : online ? "Core practice files are being checked." : "Connect to the internet to prepare offline practice."}</Heading><div className="rn-panel"><h2>Core practice</h2><p>Chanting, the mantra catalogue and personal records are available after the app files have been saved. Your browser can reclaim this storage.</p><div className="rn-actions"><button className="rn-btn" onClick={async () => { const registration = await navigator.serviceWorker?.getRegistration(base); if (registration?.active) registration.active.postMessage("prepare"); else setNotice("Reload when connected to prepare offline practice."); }}>Check or retry</button><button className="rn-btn" onClick={async () => { const saved = await navigator.storage?.persist?.(); setNotice(saved ? "Persistent storage granted." : "Persistent storage is unavailable."); }}>Request persistent storage</button><button className="rn-btn" onClick={async () => { const storage = await navigator.storage?.estimate?.(); setNotice(storage?.usage === undefined ? "Storage estimate unavailable." : "Storage used on this site: " + Math.round(storage.usage / 1024) + " KB."); }}>Check storage usage</button></div><h2>Recordings</h2>{tracks.length ? tracks.map((track) => <Tile key={track.id} to={"listen/" + track.id} title={track.title} icon={Headphones} />) : <p>Recordings are forthcoming.</p>}</div></>;
   else if (route === "install") screen = <><Heading title="Install Rama Nama" /><div className="rn-panel"><h2>Android</h2><p>Open this page in Chrome. Open the browser menu and choose Install app or Add to Home screen.</p><h2>iPhone and iPad</h2><p>Open this page in Safari. Choose Share, then Add to Home Screen. Confirm by choosing Add.</p></div></>;
-  else if (route === "about") screen = <><Heading title="About Rama Nama">A digital spiritual offering from the Bala Srinivasan Foundation for Indic Knowledge.</Heading><div className="rn-panel"><h2>Chant. Remember. Live the Dharma.</h2><p>Rama Nama brings together Nama (chanting), Smarana (remembrance), Bhakti (devotion) and Dharma (living Rama’s values).</p><p>Rama Nama is free to use and requires no registration. Videos on Watch are provided by YouTube and may include ads.</p><p>The Lord Rama illustration was created for Rama Nama using ImageGen.</p><div className="rn-actions"><a className="rn-btn" href="/">Visit BSFIK</a><a className="rn-btn" href="mailto:sriram@sriramadvisory.com?subject=Rama%20Nama%20correction">Report a broken link or suggest a correction</a></div></div></>;
-  else screen = <><Heading title="Privacy" /><div className="rn-panel"><h2>Practice stays on this device</h2><p>Sessions, journal entries, routines, discourse progress and preferences are stored by your browser. People with access to this browser profile may be able to read them. The browser may clear the data.</p><p>Rama Nama uses no behavioural analytics. The hosting provider may process ordinary request information. Backup files contain private records and should be kept securely.</p><p>Opening a publisher recording or YouTube player connects to that service. Its privacy terms apply, and YouTube may show ads.</p><Link to="settings/backup" className="rn-btn">Export or erase practice data</Link></div></>;
+  else if (route === "about") screen = <><Heading title="About Rama Nama">A digital spiritual offering from the Bala Srinivasan Foundation for Indic Knowledge.</Heading><div className="rn-panel"><h2>Chant. Remember. Live the Dharma.</h2><p>Rama Nama brings together Nama (chanting), Smarana (remembrance), Bhakti (devotion) and Dharma (living Rama’s values).</p><p>Rama Nama is free to use and requires no registration. Videos on Watch are provided by YouTube and may include ads.</p><p>The devotional illustrations were generated for Rama Nama using ImageGen.</p><div className="rn-actions"><NextLink className="rn-btn" href="/">Visit BSFIK</NextLink><a className="rn-btn" href="mailto:sriram@sriramadvisory.com?subject=Rama%20Nama%20correction">Report a broken link or suggest a correction</a></div></div></>;
+  else screen = <><Heading title="Privacy" /><div className="rn-panel"><h2>Practice stays on this device</h2><p>Sessions, journal entries, routines, favourites, bookmarks, journey progress and preferences are stored by your browser. People with access to this browser profile may be able to read them. The browser may clear the data.</p><p>Rama Nama uses no behavioural analytics. The hosting provider may process ordinary request information. Backup files contain private records and should be kept securely.</p><p>Opening a publisher recording or YouTube player connects to that service. Its privacy terms apply, and YouTube may show ads.</p><Link to="settings/backup" className="rn-btn">Export or erase practice data</Link></div></>;
 
-  const current = ["wisdom", "scriptures"].includes(section) ? "learn" : nav.some(([path]) => path === section) ? section : "more";
+  const current = ["wisdom", "scriptures", "hanuman", "masters", "journeys", "ramayana"].includes(section) ? "learn" : nav.some(([path]) => path === section) ? section : "more";
   return <div className={"rn-app" + (prefs.comfort ? " rn-comfort" : "")} data-theme={prefs.theme}>
     <a className="skip-link" href="#rama-main">Skip to content</a>
-    {!focus && <header className="rn-header"><div className="rn-wrap rn-header-inner"><Link className="rn-brand"><BrandSeal /><span>Rama Nama<small>A BSFIK OFFERING</small></span></Link><nav className="rn-nav" aria-label="Main navigation">{nav.map(([to, label, Icon]) => <a key={to} href={url(to)} aria-current={current === to ? "page" : undefined}><Icon size={18} /><span>{label}</span></a>)}</nav><Link to="settings" className="rn-settings" ><Settings2 size={20} /><span className="rn-sr">Settings</span></Link></div></header>}
-    <main id="rama-main" className={"rn-wrap rn-main" + (!route ? " rn-home" : "")} tabIndex={-1}>{error && <p className="rn-feedback" role="alert">{error}</p>}{notice && <p className="rn-feedback" role="status">{notice} <button className="rn-text" onClick={() => setNotice("")}>Dismiss</button></p>}{["chant", "learn", "mantras", "wisdom", "scriptures", "listen", "watch", "library"].includes(section) && <div className="rn-display-tools"><button className="rn-btn" aria-pressed={prefs.comfort} onClick={() => preference("comfort", !prefs.comfort)}>Larger text</button></div>}{screen}</main>
-    {!focus && <footer className="rn-footer"><div className="rn-wrap"><span>Rama Nama · An offering from <a href="/">BSFIK</a></span><span><Link to="privacy">Privacy</Link><Link to="about">About</Link></span></div></footer>}
+    {!focus && <header className="rn-header"><div className="rn-wrap rn-header-inner"><Link className="rn-brand"><BrandSeal /><span>Rama Nama<small>A BSFIK OFFERING</small></span></Link><nav className="rn-nav" aria-label="Main navigation">{nav.map(([to, label, Icon]) => <a key={to} data-nav={to} href={url(to)} aria-current={current === to ? "page" : undefined}><Icon size={18} /><span>{label}</span></a>)}</nav><Link to="settings" className="rn-settings" ><Settings2 size={20} /><span className="rn-sr">Settings</span></Link></div></header>}
+    <main id="rama-main" className={"rn-wrap rn-main" + (!route ? " rn-home" : "")} tabIndex={-1}>{error && <p className="rn-feedback" role="alert">{error}</p>}{notice && <p className="rn-feedback" role="status">{notice} <button className="rn-text" onClick={() => setNotice("")}>Dismiss</button></p>}{["chant", "learn", "mantras", "wisdom", "scriptures", "listen", "watch", "library", "hanuman", "masters", "journeys", "ramayana", "offering"].includes(section) && <div className="rn-display-tools"><button className="rn-btn" aria-pressed={prefs.comfort} onClick={() => preference("comfort", !prefs.comfort)}>Larger text</button></div>}{screen}</main>
+    {!focus && <footer className="rn-footer"><div className="rn-wrap"><span>Rama Nama · An offering from <NextLink href="/">BSFIK</NextLink></span><span><Link to="privacy">Privacy</Link><Link to="about">About</Link></span></div></footer>}
   </div>;
 }
 
 function Home({ active, offline, restart }) {
   return <>
     <section className="rn-hero">
-      <picture className="rn-hero-art"><source media="(max-width: 639px)" srcSet="/ramanama/lord-rama-mobile.webp" /><img src="/ramanama/lord-rama.webp" alt="Devotional painting of Lord Rama with a golden halo and bow" width={1320} height={880} fetchPriority="high" /></picture>
+      <Artwork id="rama-hero" className="rn-hero-art" eager />
       <div className="rn-hero-copy">
         <span className="rn-greeting"><Flower2 size={18} /> Jai Sri Rama</span>
         <h1>Rama Nama</h1>
@@ -176,28 +181,36 @@ function Home({ active, offline, restart }) {
         <p className="rn-hero-intro">Chant the name of Sri Rama, explore the mantras, and read at your own pace.</p>
         <div className="rn-actions">
           <Link to={active ? practiceRoute(active.mode) : "chant"} className="rn-btn rn-primary">{active ? "Resume practice" : "Begin Chanting"}</Link>
-          {active ? <button className="rn-btn" onClick={restart}>Start anew</button> : <Link to="mantras" className="rn-btn">Explore mantras</Link>}
+          {active ? <button className="rn-btn" onClick={restart}>Start anew</button> : <Link to="chant?target=11" className="rn-btn">New here? Begin with 11 chants</Link>}
         </div>
         {active && <p className="rn-hero-session">{getMantra(active.mantra).name} · {sessionSummary(active)}</p>}
       </div>
     </section>
-    <section className="rn-reflection rn-home-reflection" aria-label="Daily reflection">
-      <span className="rn-ornament" aria-hidden="true"><Flower2 size={24} /></span>
-      <p>May the remembrance of Sri Rama<br className="rn-reflection-break" /> remain with you throughout the day.</p>
-    </section>
+    <FeaturedRecording />
     <section className="rn-home-practice">
-      <h2>Explore your practice</h2>
+      <h2>Explore the path of Bhakti</h2>
       <div className="rn-grid rn-home-grid">
-        <Tile to="chant?target=11" icon={Circle} title="Try 11 chants">Begin with a short round of Rama Nama.</Tile>
-        <Tile to="learn/first-chant" icon={BookOpen} title="Your first chant">A short guide to starting your practice.</Tile>
-        <Tile to="mantras" icon={Flower2} title="Explore mantras">Read the words and their meanings.</Tile>
+        <Tile to="listen" icon={Headphones} title="Listen">Chants, bhajans and classical devotion.</Tile>
+        <Tile to="watch" icon={Tv} title="Watch">Discourses and devotional music.</Tile>
+        <Tile to="learn" icon={Flower2} title="Learn">Mantras, teachers and the Ramayana.</Tile>
         <Tile to="library" icon={BookOpen} title="Library">Browse Rama and Hanuman readings by subject.</Tile>
         <Tile to="practice" icon={CalendarDays} title="Daily Practice">Shape a routine that fits your day.</Tile>
         <Tile to="sadhana" icon={Circle} title="My Sadhana">Keep an optional, private record.</Tile>
       </div>
     </section>
+    <DailyOffering />
     {offline && <Link to="offline" className="rn-btn"><Download size={17} /> Ready for offline practice</Link>}
   </>;
+}
+
+function FeaturedRecording() {
+  const featured = tracks[0];
+  const recording = useRecording();
+  const playing = recording.track?.id === featured.id && recording.playing;
+  return <section className="rn-panel rn-featured-recording">
+    <div><h2>A moment with Sri Rama</h2><p><Link to={"listen/" + featured.id}>{featured.title}</Link> · {featured.voice}</p></div>
+    <button className="rn-btn rn-primary" onClick={(event) => playing ? recording.pause() : recording.play(featured, event.currentTarget)}>{playing ? "Pause excerpt" : "Play excerpt"}</button>
+  </section>;
 }
 
 function Chant({ route, state, prefs, ready, change, focus, setFocus, setNotice }) {
@@ -221,11 +234,15 @@ function Chant({ route, state, prefs, ready, change, focus, setFocus, setNotice 
   const audio = useRef(null);
   const lock = useRef(null);
   useEffect(() => {
-    const params = new URLSearchParams(location.search);
-    const choice = params.get("mantra");
-    if (mode === "count" && params.get("target") === "11") setTarget(11);
-    if (mantras.some(({ slug }) => slug === choice)) setMantra(choice);
-  }, []);
+    const syncQuery = () => {
+      const params = new URLSearchParams(location.search);
+      const choice = params.get("mantra");
+      if (mode === "count" && params.get("target") === "11") setTarget(11);
+      if (mantras.some(({ slug }) => slug === choice)) setMantra(choice);
+    };
+    const frame = requestAnimationFrame(syncQuery);
+    return () => cancelAnimationFrame(frame);
+  }, [mode]);
   useEffect(() => {
     if (mode !== "timer" || !session) return;
     const tick = () => setNow(Date.now());
@@ -233,15 +250,16 @@ function Chant({ route, state, prefs, ready, change, focus, setFocus, setNotice 
     const timer = setInterval(tick, 250);
     return () => clearInterval(timer);
   }, [mode, session]);
+  const running = Boolean(session?.running);
   useEffect(() => {
     const acquire = async () => {
-      if (!focus || !session?.running || document.visibilityState !== "visible") return;
+      if (!focus || !running || document.visibilityState !== "visible") return;
       try { lock.current = await navigator.wakeLock?.request("screen"); } catch {}
     };
     acquire();
     document.addEventListener("visibilitychange", acquire);
     return () => { document.removeEventListener("visibilitychange", acquire); lock.current?.release().catch(() => {}); };
-  }, [focus, Boolean(session?.running)]);
+  }, [focus, running]);
 
   useEffect(() => {
     tapArea.current?.focus({ preventScroll: true });
@@ -293,8 +311,9 @@ function Chant({ route, state, prefs, ready, change, focus, setFocus, setNotice 
     }
   }
   const remaining = session && session.target * 60000 - elapsed(session, now);
+  const finishTimer = useEffectEvent(() => perform((saved) => finish(saved, saved.active, prefs.history, true), true, true));
   useEffect(() => {
-    if (mode === "timer" && session && remaining <= 0 && !busy) perform((saved) => finish(saved, saved.active, prefs.history, true), true, true);
+    if (mode === "timer" && session && remaining <= 0 && !busy) finishTimer();
   }, [mode, remaining, session, busy]);
 
   const visibleMantra = session?.mantra ?? (mantra || prefs.mantra);
@@ -308,7 +327,7 @@ function Chant({ route, state, prefs, ready, change, focus, setFocus, setNotice 
     });
   };
   async function advance() {
-    if (!session || (pending.current && !drainingTaps.current)) return;
+    if (!session?.running || (pending.current && !drainingTaps.current)) return;
     prepareCue();
     queuedTaps.current += 1;
     if (pending.current) return;
@@ -321,7 +340,7 @@ function Chant({ route, state, prefs, ready, change, focus, setFocus, setNotice 
         queuedTaps.current = 0;
         let completed = false;
         const result = await change((saved) => {
-          if (saved.active?.id !== session.id) return;
+          if (saved.active?.id !== session.id || !saved.active.running) return;
           const limit = mode === "count" ? saved.active.target * saved.active.rounds : Infinity;
           const next = { ...saved.active, count: Math.min(limit, saved.active.count + count), canUndo: true };
           completed = next.count >= limit;
@@ -340,6 +359,17 @@ function Chant({ route, state, prefs, ready, change, focus, setFocus, setNotice 
       setBusy(false);
     }
   }
+  function changeTarget(event) {
+    const nextTarget = Number(new FormData(event.currentTarget).get("target"));
+    event.preventDefault();
+    if (!Number.isInteger(nextTarget) || nextTarget < 1 || nextTarget > 100000) return;
+    if (nextTarget * session.rounds <= session.count) {
+      setNotice("Choose a target that leaves room for another chant.");
+      return;
+    }
+    if (nextTarget === session.target || !confirm("Change the target and keep your current repetitions?")) return;
+    perform((saved) => ({ ...saved, active: { ...saved.active, target: nextTarget } }));
+  }
   const stop = (save) => {
     if (pending.current || !confirm(save ? "End this practice session?" : "Reset this session and clear its progress?")) return;
     perform((saved) => save ? finish(saved, saved.active, prefs.history, false) : { ...saved, active: null }, save);
@@ -349,7 +379,7 @@ function Chant({ route, state, prefs, ready, change, focus, setFocus, setNotice 
     <Heading title="Japa" />
     {!focus && !session && !reflection && <nav className="rn-tabs" aria-label="Practice mode">{[["chant","Counted",Circle],["chant/timer","Timed",Timer],["chant/continuous","Continuous",InfinityIcon]].map(([to, label, Icon]) => <a href={url(to)} key={to} aria-current={route === to ? "page" : undefined}><Icon size={17} />{label}</a>)}</nav>}
     <section className={"rn-panel rn-chant-panel" + (session ? " rn-active-practice" : "")}>
-      {reflection && !active ? <div className="rn-reflection"><Flower2 size={32} /><h2 tabIndex={-1} ref={reflectionTitle}>Silent reflection</h2><p>May the remembrance of Sri Rama remain with you throughout the day.</p><button className="rn-btn" onClick={() => { setReflection(false); requestAnimationFrame(() => startControl.current?.focus()); }}>New practice</button></div> : <><h2 className="rn-mantra">{getMantra(visibleMantra).name}</h2>
+      {reflection && !active ? <div className="rn-reflection"><Flower2 size={32} /><h2 tabIndex={-1} ref={reflectionTitle}>Silent reflection</h2><p>May remembrance continue throughout your day.</p><button className="rn-btn" onClick={() => { setReflection(false); requestAnimationFrame(() => startControl.current?.focus()); }}>New practice</button></div> : <><h2 className="rn-mantra">{getMantra(visibleMantra).name}</h2>
       {!ready ? <p>Opening practice storage…</p> : active && !session ? <div><p>{getMantra(active.mantra).name} · {sessionSummary(active)}</p><div className="rn-actions"><Link to={practiceRoute(active.mode)} className="rn-btn rn-primary">Resume practice</Link><button className="rn-btn" onClick={() => { if (!busy && confirm("End this session and set up a new practice?")) perform((saved) => finish(saved, saved.active, prefs.history, false)); }}>Start anew</button></div></div> : !session ? <>
         <p className="rn-practice-summary">{mode === "timer" ? target + " minutes" : mode === "count" ? target + " chants · " + rounds + (rounds === 1 ? " round" : " rounds") : "Open-ended practice"}{hidden && mode !== "timer" ? " · Count-free" : ""}</p>
         <div className="rn-actions rn-japa-start"><button ref={startControl} className="rn-btn rn-primary rn-start" disabled={busy || !Number.isInteger(target) || target < 1 || target > 100000 || (mode === "count" && (!Number.isInteger(rounds) || rounds < 1 || rounds > 100))} onClick={() => starts()}>{mode === "count" ? "Begin Japa" : "Begin practice"}</button>{mode === "count" && (target !== 11 || rounds !== 1) && <button className="rn-btn" disabled={busy} onClick={() => starts(true)}>Try 11 chants</button>}</div>
@@ -359,17 +389,17 @@ function Chant({ route, state, prefs, ready, change, focus, setFocus, setNotice 
         {mode !== "continuous" && <label>{mode === "timer" ? "Duration" : "Target"}<select value={custom ? "custom" : target} onChange={(e) => { setCustom(e.target.value === "custom"); if (e.target.value !== "custom") setTarget(Number(e.target.value)); }}>{(mode === "timer" ? [5,10,15,30,60] : [11,27,54,108]).map((number) => <option key={number} value={number}>{number} {mode === "timer" ? "minutes" : "chants"}</option>)}{mode === "count" && <option value="custom">Custom</option>}</select></label>}
         {custom && <label>Custom target<input type="number" min={1} max={100000} value={target || ""} onChange={(e) => setTarget(Number(e.target.value))} /></label>}
         {mode === "count" && <label>Rounds<input type="number" min={1} max={100} value={rounds || ""} onChange={(e) => setRounds(Number(e.target.value))} /></label>}
-        {mode !== "timer" && <label className="rn-check"><input type="checkbox" checked={hidden} onChange={(e) => setHidden(e.target.checked)} />Count-free practice</label>}
+        {mode !== "timer" && <label className="rn-check"><input type="checkbox" checked={hidden} onChange={(e) => setHidden(e.target.checked)} />Quiet mode (hide count)</label>}
         </div></details></> : <>
         {mode === "timer" ? <><p className="rn-count" aria-label="Time remaining">{duration(remaining)}</p><p className="rn-tap-instruction">Time remaining</p><button ref={tapArea} className="rn-btn rn-primary" disabled={busy} onClick={() => { prepareCue(); perform((saved) => ({ ...saved, active: { ...saved.active, ms: elapsed(saved.active), running: saved.active.running ? null : Date.now() } })); }}>{session.running ? "Pause" : "Resume"}</button></> : <>
           {mode === "count" && !countFree && <div className="rn-beads" aria-hidden="true">{Array.from({ length: 27 }, (_, index) => <span data-filled={index < Math.floor(27 * (session.count % session.target) / session.target)} key={index} />)}</div>}
-          <button className="rn-tap" ref={tapArea} onClick={advance}>{countFree ? <Flower2 size={48} /> : <span className="rn-count">{session.count}</span>}<span>{mode === "count" && !countFree ? "of " + session.target * session.rounds : "Tap to chant"}</span></button>
+          <button className="rn-tap" ref={tapArea} disabled={!session.running} onClick={advance}>{countFree ? <Flower2 size={48} /> : <span className="rn-count">{session.count}</span>}<span>{mode === "count" && !countFree ? "of " + session.target * session.rounds : "Tap to chant"}</span></button>
           <p className="rn-tap-instruction">Tap once after each complete repetition.</p>
           {mode === "count" && !countFree && session.rounds > 1 && <p>Round {Math.floor(session.count / session.target) + 1} of {session.rounds} · {session.target} chants per round</p>}
         </>}
         <div className="rn-session-tools">
-          {mode !== "timer" && <><button className="rn-btn" disabled={busy || !session.canUndo} onClick={() => perform((saved) => ({ ...saved, active: { ...saved.active, count: saved.active.count - 1, canUndo: false } }))}><Minus size={16} />Undo</button><button className="rn-btn" disabled={busy} aria-pressed={countFree} onClick={() => perform((saved) => ({ ...saved, active: { ...saved.active, hidden: !saved.active.hidden } }))}>{countFree ? "Show count" : "Hide count"}</button></>}
-          <details className="rn-session-options"><summary>Session options</summary><button className="rn-btn" disabled={busy} onClick={() => stop(false)}><RotateCcw size={16} />Reset progress</button></details>
+          {mode !== "timer" && <><button className="rn-btn" disabled={busy} onClick={() => perform((saved) => ({ ...saved, active: { ...saved.active, ms: elapsed(saved.active), running: saved.active.running ? null : Date.now() } }))}>{session.running ? "Pause" : "Resume"}</button><button className="rn-btn" disabled={busy || !session.canUndo} onClick={() => perform((saved) => ({ ...saved, active: { ...saved.active, count: saved.active.count - 1, canUndo: false } }))}><Minus size={16} />Undo</button><button className="rn-btn" disabled={busy} aria-pressed={countFree} onClick={() => perform((saved) => ({ ...saved, active: { ...saved.active, hidden: !saved.active.hidden } }))}>{countFree ? "Show count" : "Hide count"}</button></>}
+          <details className="rn-session-options"><summary>Session options</summary><button className="rn-btn" disabled={busy} onClick={() => stop(false)}><RotateCcw size={16} />Reset progress</button>{mode === "count" && <form className="rn-form" onSubmit={changeTarget}><label>New target per round<input name="target" type="number" min={1} max={100000} required /></label><button className="rn-btn" disabled={busy}>Change target</button></form>}{mode !== "timer" && <button className="rn-btn" disabled={busy} onClick={() => stop(true)}>End and choose another mantra</button>}</details>
         </div>
         <div className="rn-session-end"><button className="rn-btn" disabled={busy} onClick={() => stop(true)}>End practice</button>
         </div>
@@ -417,11 +447,14 @@ function Journal({ route, state, ready, change, setNotice }) {
     if (!ready || loaded || route !== "journal/entry") return;
     const id = new URLSearchParams(location.hash.slice(1)).get("id");
     const entry = state.journal.find((item) => item.id === id);
-    if (id && !entry) setMissing(true);
-    setSelected(entry?.id ?? "");
-    setTitle(entry?.title ?? "");
-    setContent(entry?.content ?? "");
-    setDate(entry?.date ?? localDate());
+    const frame = requestAnimationFrame(() => {
+      setMissing(Boolean(id && !entry));
+      setSelected(entry?.id ?? "");
+      setTitle(entry?.title ?? "");
+      setContent(entry?.content ?? "");
+      setDate(entry?.date ?? localDate());
+    });
+    return () => cancelAnimationFrame(frame);
     setLoaded(true);
   }, [route, ready, loaded, state.journal]);
   if (route === "journal") return <><Heading title="Journal">A private place for reflections.</Heading><Link to="journal/entry" className="rn-btn rn-primary">New reflection</Link><div className="rn-list">{[...state.journal].sort((a,b) => b.date.localeCompare(a.date) || b.updated - a.updated).map((entry) => <Tile key={entry.id} to={"journal/entry#id=" + encodeURIComponent(entry.id)} icon={NotebookPen} title={entry.title || "Untitled reflection"}>{entry.date}</Tile>)}{ready && !state.journal.length && <p>No reflections saved yet.</p>}</div></>;
@@ -440,8 +473,8 @@ function Journal({ route, state, ready, change, setNotice }) {
 function Backup({ ready, change, setNotice }) {
   async function download() {
     try {
-      const { history, journal, routine, checks, geetavali } = await transact();
-      const href = URL.createObjectURL(new Blob([JSON.stringify({ version: 1, data: { history, journal, routine, checks, geetavali } }, null, 2)], { type: "application/json" }));
+      const { history, journal, routine, checks, geetavali, bookmarks, journeys, favourites, readingStatus } = await transact();
+      const href = URL.createObjectURL(new Blob([JSON.stringify({ version: 2, data: { history, journal, routine, checks, geetavali, bookmarks, journeys, favourites, readingStatus } }, null, 2)], { type: "application/json" }));
       const link = document.createElement("a");
       link.href = href;
       link.download = "rama-nama-" + localDate() + ".json";
@@ -470,52 +503,18 @@ function Backup({ ready, change, setNotice }) {
   }}>Clear all personal data</button></div></>;
 }
 
-function Player({ track }) {
-  const element = useRef(null);
-  const previous = useRef(null);
-  const repetitions = useRef(0);
-  const clock = useRef({ start: 0, played: 0 });
-  const [speed, setSpeed] = useState(1);
-  const [repeat, setRepeat] = useState("once");
-  const [target, setTarget] = useState(11);
+function Player({ track, state, change, ready }) {
+  const recording = useRecording();
+  const playing = recording.track?.id === track.id && recording.playing;
   const [downloaded, setDownloaded] = useState(false);
   const [message, setMessage] = useState("");
   const [working, setWorking] = useState(false);
   useEffect(() => {
-    caches.open("rama-audio").then((cache) => cache.match(track.url)).then((response) => setDownloaded(Boolean(response))).catch(() => {});
-    const audio = element.current;
-    if ("mediaSession" in navigator) {
-      navigator.mediaSession.metadata = new MediaMetadata({ title: track.title, artist: track.voice });
-      navigator.mediaSession.setActionHandler("play", () => audio.play().catch(() => {}));
-      navigator.mediaSession.setActionHandler("pause", () => audio.pause());
-    }
-    return () => {
-      audio.pause();
-      if ("mediaSession" in navigator) {
-        navigator.mediaSession.setActionHandler("play", null);
-        navigator.mediaSession.setActionHandler("pause", null);
-      }
-    };
+    const verify = () => caches.open("rama-audio").then((cache) => cache.match(track.url)).then((response) => setDownloaded(Boolean(response))).catch(() => {});
+    verify();
+    window.addEventListener("focus", verify);
+    return () => window.removeEventListener("focus", verify);
   }, [track]);
-  function update(event) {
-    const audio = event.currentTarget;
-    if (audio.seeking || audio.paused || document.hidden) { previous.current = null; return; }
-    const time = Math.round(audio.currentTime * 1000);
-    const start = previous.current;
-    previous.current = time;
-    if (start === null || time < start || time - start > 2000) return;
-    for (const end of track.repetitionEndMs) {
-      if (end <= start || end > time) continue;
-      repetitions.current += 1;
-      const played = clock.current.played + (clock.current.start ? performance.now() - clock.current.start : 0);
-      if ((repeat === "count" && repetitions.current >= target) || (repeat === "time" && played >= target * 60000)) {
-        audio.pause();
-        audio.currentTime = end / 1000;
-        setMessage("Repeat target reached.");
-        return;
-      }
-    }
-  }
   async function toggleDownload() {
     if (working || (!downloaded && !confirm("Save this recording for offline playback (" + Math.ceil(track.bytes / 1024) + " KB)?"))) return;
     setWorking(true);
@@ -533,12 +532,14 @@ function Player({ track }) {
     finally { setWorking(false); }
   }
   return <><Heading title={track.title}>{track.voice}</Heading><div className="rn-panel rn-form">
-    <img className="rn-player-art" src="/ramanama/lord-rama.webp" alt="Devotional painting of Lord Rama" width={360} height={240} />
+    <Artwork id="rama-hero" className="rn-study-art rn-track-art" decorative />
     {track.description ? <p>{track.description}</p> : <p>{mantras.find(({id}) => id === track.mantraId)?.name}</p>}
-    <audio ref={element} src={track.url} controls preload="none" loop={repeat !== "once"} onTimeUpdate={update} onSeeking={() => { previous.current = null; }} onPlay={() => { previous.current = Math.round(element.current.currentTime * 1000); clock.current.start = performance.now(); }} onPause={() => { if (clock.current.start) clock.current.played += performance.now() - clock.current.start; clock.current.start = 0; previous.current = null; }} onError={() => setMessage("This recording could not be played. Check connectivity or download it again.")} />
-    <label>Playback speed<select value={speed} onChange={(e) => { const value = Number(e.target.value); setSpeed(value); element.current.playbackRate = value; }}><option value={0.75}>0.75×</option><option value={1}>1×</option><option value={1.25}>1.25×</option></select></label>
-    <label>Repeat<select value={repeat} onChange={(e) => { setRepeat(e.target.value); repetitions.current = 0; clock.current = { start: element.current.paused ? 0 : performance.now(), played: 0 }; }}><option value="once">Play once</option><option value="continuous">Continuous</option>{track.repetitionEndMs.length > 0 && <><option value="count">By repetition count</option><option value="time">By duration</option></>}</select></label>
-    {(repeat === "count" || repeat === "time") && <label>{repeat === "count" ? "Repetitions" : "Minutes"}<input type="number" min="1" max="10000" value={target} onChange={(e) => setTarget(Math.max(1, Number(e.target.value)))} /></label>}
+    <button className="rn-btn rn-primary" onClick={(event) => playing ? recording.pause() : recording.play(track, event.currentTarget)}>{playing ? "Pause" : "Play recording"}</button>
+    <button className="rn-btn" disabled={!ready} aria-pressed={Boolean(state.favourites?.[track.id])} onClick={() => change((saved) => {
+      const favourites = { ...saved.favourites };
+      if (favourites[track.id]) delete favourites[track.id]; else favourites[track.id] = true;
+      return { ...saved, favourites };
+    })}>{state.favourites?.[track.id] ? "Remove favourite" : "Save favourite"}</button>
     <button className="rn-btn" disabled={working} onClick={toggleDownload}>{downloaded ? "Remove offline recording" : "Save offline"}</button>
     <p role="status">{message}</p>
     {track.license && <div className="rn-reading-sources"><h2>Recording credit</h2><p>{track.credit} <a href={track.sourceUrl}>Original recording</a> · <a href={track.licenseUrl}>{track.license}</a>.</p><p>{track.changes}</p>{track.textUrl && <a href={track.textUrl}>Read the source text</a>}</div>}
@@ -559,6 +560,7 @@ const learningPaths = [
 function Learn() {
   return <div className="rn-editorial">
     <Heading title="Learn and reflect">Explore the names of Rama, the practice of japa, and the texts that speak about them.</Heading>
+    <StudyDirectory />
     {learningPaths.map(([title, ids], index) => <section key={title} className={index === 0 ? "rn-editorial-feature rn-start-path" : "rn-editorial-mantras"}>
       <h2>{title}</h2>
       {ids.map((id) => {
@@ -625,6 +627,8 @@ function readingCredit(article) {
   return article.subject ? article.subject + " · " + article.sources[0].title : article.title;
 }
 
+const readingArtwork = { "using-a-mala": "japa-mala", "living-the-dharma": "dharma", "valmiki-ramayana": "scripture" };
+
 function ContentArticle({ article }) {
   const { id, title, headline, description, category, paragraphs, sources } = article;
   const path = learningPaths.find(([, ids]) => ids.includes(id))?.[1];
@@ -635,6 +639,7 @@ function ContentArticle({ article }) {
   return <article className="rn-editorial rn-guide rn-reading">
     <Link to={category} className="rn-back">Back to {collectionTitle[category]}</Link>
     <Heading title={headline ?? title}>{reading ? readingCredit(article) : description}</Heading>
+    {readingArtwork[id] && <Artwork id={readingArtwork[id]} className="rn-study-art" />}
     <div className="rn-reading-prose">
       {paragraphs.map((paragraph, index) => <div key={paragraph}>
         {index === 1 && passage && <section><h2>Passage summary</h2>{passage.reading.map((line) => <p key={line}>{line}</p>)}</section>}
@@ -686,8 +691,8 @@ function matchingMedia(groups, key, filter, query) {
   const words = query.toLowerCase().trim().split(/\s+/);
   return groups.filter(({ title }) => !filter || title === filter).map(({ id, title, source, [key]: items }) => ({
     id, title, source,
-    items: items.filter(({ title: name, credit, description }) => {
-      const haystack = [name, credit, description, title].join(" ").toLowerCase();
+    items: items.filter(({ title: name, credit, description, words: mantra, format }) => {
+      const haystack = [name, credit, description, title, mantra, format].join(" ").toLowerCase();
       return words.every((word) => haystack.includes(word));
     }),
   })).filter(({ items }) => items.length);
@@ -700,128 +705,37 @@ function closeMedia(event, close) {
 }
 
 function Listen() {
-  const [recording, setRecording] = useState(null);
   const [visibleCounts, setVisibleCounts] = useState({});
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("");
-  const [failed, setFailed] = useState(false);
-  const [playing, setPlaying] = useState(false);
-  const player = useRef(null);
-  const playerPanel = useRef(null);
-  const searchControl = useRef(null);
-  const playControl = useRef(null);
-  useEffect(() => {
-    const reveal = () => {
-      const item = audioGroups.flatMap(({ recordings }) => recordings).find((record) => record.id === location.hash.slice(1));
-      if (!item) return;
-      setQuery("");
-      setFilter("");
-      setFailed(false);
-      if (player.current?.getAttribute("src") !== item.mp3) setPlaying(false);
-      setRecording(item);
-      requestAnimationFrame(() => playerPanel.current?.scrollIntoView({ block: "start" }));
-    };
-    reveal();
-    window.addEventListener("hashchange", reveal);
-    return () => window.removeEventListener("hashchange", reveal);
-  }, []);
-  useEffect(() => {
-    if (recording) player.current?.focus({ preventScroll: true });
-  }, [recording]);
   const groups = matchingMedia(audioGroups, "recordings", filter, query);
-  const selectedVisible = recording && groups.some(({ title, items }) => items.slice(0, visibleCounts[title] ?? 8).includes(recording));
-  function closeRecording() {
-    player.current?.pause();
-    setPlaying(false);
-    setRecording(null);
-    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
-    requestAnimationFrame(() => {
-      const control = playControl.current;
-      (control?.isConnected ? control : searchControl.current)?.focus();
-    });
-  }
-
   return <div className="rn-editorial rn-media-library">
-    <Heading title="Listen">Chants, bhajans, and recitation from the Rama tradition.</Heading>
-    <p className="rn-media-note">Publisher recordings stream from their original sites and require an internet connection.</p>
-    {recording && <section className="rn-media-card rn-stable-player" ref={playerPanel} aria-label="Selected recording">
-      <h2>{recording.title}</h2>
-      <audio
-        key={recording.mp3}
-        ref={player}
-        controls
-        preload="none"
-        src={recording.mp3}
-        aria-label={recording.title}
-        onPlaying={(event) => {
-          if (!event.currentTarget.paused && !event.currentTarget.ended) setPlaying(true);
-        }}
-        onPause={() => setPlaying(false)}
-        onEnded={() => setPlaying(false)}
-        onEmptied={() => setPlaying(false)}
-        onError={() => { setPlaying(false); setFailed(true); }}
-      />
-      {failed && <p role="status">This stream could not load. Try the publisher page.</p>}
-      <div className="rn-actions">
-        <button className="rn-btn" onClick={closeRecording}>{playing ? "Stop" : "Close player"}</button>
-        {!selectedVisible && <button className="rn-btn" onClick={() => {
-          const collection = audioGroups.find(({ recordings }) => recordings.includes(recording));
-          setQuery("");
-          setFilter("");
-          if (collection) {
-            const count = collection.recordings.indexOf(recording) + 1;
-            setVisibleCounts((counts) => ({ ...counts, [collection.title]: Math.max(count, counts[collection.title] ?? 8) }));
-          }
-          requestAnimationFrame(() => document.getElementById(recording.id)?.scrollIntoView({ block: "center" }));
-        }}>Show in catalogue</button>}
-      </div>
-      <details className="rn-player-details"><summary>Recording details</summary>
-        <small>{[recording.format, recording.duration, recording.credit].filter(Boolean).join(" · ")}</small>
-        {recording.words && <p className="rn-recording-words">{recording.words}</p>}
-        <a className="rn-media-link" href={recording.page}>Publisher page</a>
-      </details>
-    </section>}
-    <ListeningStarters />
-    <p><Link className="rn-media-link" to="watch#mantra-renditions">Watch renditions by Indian teachers and singers</Link></p>
-    <MediaFilters groups={audioGroups} {...{ query, filter }} setQuery={(value) => { setQuery(value); setVisibleCounts({}); }} setFilter={(value) => { setFilter(value); setVisibleCounts({}); }} searchRef={searchControl} resultCount={groups.reduce((sum, group) => sum + group.items.length, 0)} />
+    <Heading title="Listen">Chants, bhajans and recitations from the Rama tradition.</Heading>
+    <FeaturedRecording />
+    <p className="rn-media-note">External recordings open at the publisher. Recordings available in the Rama Nama player have a credit and licence on their detail page.</p>
+    <div className="rn-actions">
+      {["Chant with the Masters", "Daily Rama Nama", "Hanuman Bhakti", "Bhajans and Kirtans"].map((title) => <button key={title} className="rn-btn" onClick={() => setFilter(title)}>{title}</button>)}
+      <a href="#classical-devotion" className="rn-btn">Classical Devotion</a>
+      <button className="rn-btn" onClick={() => { setFilter(""); setQuery(""); }}>Explore all recordings</button>
+    </div>
+    <MediaFilters groups={audioGroups} {...{ query, filter, setQuery, setFilter }} resultCount={groups.reduce((sum, group) => sum + group.items.length, 0)} />
     {groups.map(({ id, title, source, items }) => <section id={id} key={title} className="rn-editorial-mantras">
       <h2>{title}</h2>
       {source && <a href={source} className="rn-media-link">Browse the publisher catalogue</a>}
       <div className="rn-grid rn-media-grid">
         {items.slice(0, visibleCounts[title] ?? 8).map((item) => <article className="rn-media-card" id={item.id} key={item.mp3}>
-          <h3>{item.title}</h3>
-          <small>{[item.format, item.duration, item.credit].filter(Boolean).join(" · ")}</small>
+          <h3>{item.title}</h3><small>{[item.format, item.duration, item.credit].filter(Boolean).join(" ? ")}</small>
           {item.words && <p className="rn-recording-words">{item.words}</p>}
-          {item.variant && <p>{item.variant}</p>}
-          <div className="rn-media-controls"><button className="rn-btn rn-primary" onClick={(event) => {
-            playControl.current = event.currentTarget;
-            flushSync(() => {
-              setFailed(false);
-              if (recording !== item) setPlaying(false);
-              setRecording(item);
-            });
-            const audio = player.current;
-            audio?.play().catch((error) => {
-              if (audio !== player.current || error.name === "AbortError") return;
-              setPlaying(false);
-              if (error.name === "NotSupportedError") setFailed(true);
-            });
-            playerPanel.current?.scrollIntoView({ block: "start" });
-          }}>{recording === item ? "Play selected recording" : "Play"}</button></div>
-          <div className="rn-actions">{item.mantra && <Link to={"mantras/" + item.mantra} className="rn-media-link">Mantra meaning</Link>}<a className="rn-media-link" href={item.page}>Publisher page</a></div>
+          <div className="rn-actions"><a className="rn-btn" href={item.page}>Listen at source</a>{item.mantra && <Link to={"mantras/" + item.mantra} className="rn-media-link">Mantra meaning</Link>}</div>
         </article>)}
       </div>
-      {(visibleCounts[title] ?? 8) < items.length && <button className="rn-btn rn-more-recordings" onClick={() => setVisibleCounts((counts) => ({ ...counts, [title]: (counts[title] ?? 8) + 16 }))}>Show more in {title} ({items.length - (visibleCounts[title] ?? 8)} remaining)</button>}
+      {(visibleCounts[title] ?? 8) < items.length && <button className="rn-btn rn-more-recordings" onClick={() => setVisibleCounts((counts) => ({ ...counts, [title]: (counts[title] ?? 8) + 16 }))}>Show more in {title}</button>}
     </section>)}
-    {tracks.length > 0 && <section className="rn-editorial-mantras">
-      <h2>Recordings you can save offline</h2>
-      {tracks.map(({ id, title, voice, kind }) => <Tile key={id} to={"listen/" + id} title={title} icon={Headphones}>{kind} · {voice}</Tile>)}
-    </section>}
-    <section className="rn-editorial-mantras">
-      <h2>Keep exploring</h2>
-      <Tile to="watch" title="Watch songs and discourses" icon={Tv}>Videos from the original YouTube channels.</Tile>
-      <Tile to="mantras" title="Explore mantra texts" icon={Flower2}>Read the words and their meanings.</Tile>
+    <section id="classical-devotion" className="rn-editorial-mantras"><h2>Classical Devotion and recitation</h2>
+      {tracks.map(({ id, title, voice, kind }) => <Tile key={id} to={"listen/" + id} title={title} icon={Headphones}>{kind} ? {voice}</Tile>)}
+      <Tile to="masters/tyagaraja" title="Tyagaraja" icon={Headphones}>Read about his Rama compositions.</Tile>
     </section>
+    <Tile to="watch" title="Watch songs and discourses" icon={Tv}>Videos from the original YouTube channels.</Tile>
   </div>;
 }
 
@@ -858,14 +772,6 @@ function Watch({ progress }) {
   </div>;
 }
 
-
-function ListeningStarters() {
-  const starters = audioGroups.flatMap(({ recordings }) => recordings).filter(({ starter }) => starter);
-  return <section className="rn-editorial-feature rn-start-path rn-listening-starters">
-    <h2>Start listening</h2>
-    {starters.map((item) => <Tile key={item.id} to={"listen#" + item.id} icon={Headphones} title={item.title}>{[item.format, item.duration, item.credit].filter(Boolean).join(" · ")}</Tile>)}
-  </section>;
-}
 
 function VideoFrame({ video, frame }) {
   return <iframe ref={frame} className="rn-video" title={video.title} src={"https://www.youtube-nocookie.com/embed/" + video.id} referrerPolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen />;

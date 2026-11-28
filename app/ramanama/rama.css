@@ -1,6 +1,6 @@
 .rn-app {
-  --rn-bg:var(--parchment); --rn-surface:color-mix(in srgb,var(--parchment) 72%,white); --rn-ink:var(--ink); --rn-muted:var(--soft);
-  --rn-accent:var(--red); --rn-accent-hover:var(--red-dark); --rn-on:var(--parchment); --rn-line:color-mix(in srgb,var(--ink) 21%,var(--parchment)); --rn-tint:var(--dim);
+  --rn-bg:#fbf5e9; --rn-surface:#fffcf6; --rn-ink:#392a23; --rn-muted:#795e46;
+  --rn-accent:#8a4326; --rn-accent-hover:#71341e; --rn-on:#fffcf6; --rn-line:#d7c4a3; --rn-tint:#f2e5cd;
   background:var(--rn-bg); color:var(--rn-ink); min-height:100dvh; display:flex; flex-direction:column;
   font:16px/1.55 var(--font-body), Georgia, serif; color-scheme:light;
 }
@@ -313,4 +313,65 @@
 @media (max-width:639px) {
   .rn-brand .brand-seal { width:34px; height:34px; }
   .rn-nav a { font-size:clamp(.68rem,2.8vw,.83rem); }
+}
+
+/* Devotional surfaces and study layouts */
+.rn-hero { background-image:none; }
+.rn-hero-art { height:auto; }
+.rn-hero-art img { height:auto; aspect-ratio:16/9; object-fit:contain; border-radius:16px; }
+.rn-featured-recording { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-block:24px; }
+.rn-featured-recording p { margin:.4rem 0 0; }
+.rn-featured-recording a,.rn-mini-player a { text-decoration:underline; text-underline-offset:.2em; }
+.rn-offering { padding:clamp(20px,5vw,40px); margin-block:24px; border:1px solid var(--rn-line); border-radius:16px; }
+.rn-offering .rn-actions { justify-content:center; }
+.rn-study-art { display:block; margin-block:16px 24px; }
+.rn-study-art img { display:block; width:100%; height:auto; border:1px solid var(--rn-line); border-radius:16px; }
+.rn-library-art { max-width:760px; }
+.rn-study-links,.rn-journey-days { display:grid; gap:12px; margin-block:16px 24px; }
+.rn-journey-days { padding-inline-start:1.5rem; }
+.rn-study-links .rn-tile { grid-template-columns:1fr; }
+.rn-mini-player { position:sticky; z-index:6; bottom:0; color:var(--rn-ink); background:var(--rn-surface); border-top:1px solid var(--rn-line); padding:8px 16px; }
+.rn-recording-active { display:flex; flex-direction:column; min-height:100dvh; }
+.rn-recording-active > .rn-app { flex:1; }
+.rn-recording-active > audio { display:none; }
+.rn-mini-inner,.rn-mini-details { display:flex; flex-wrap:wrap; align-items:center; gap:8px; max-width:1140px; margin-inline:auto; }
+.rn-mini-details[hidden] { display:none; }
+.rn-mini-details { margin-top:8px; }
+.rn-mini-details label { display:flex; align-items:center; gap:6px; }
+.rn-mini-info { display:flex; flex:1 1 175px; align-items:center; gap:8px; min-width:0; }
+.rn-mini-info svg { flex:none; }
+.rn-mini-info small { display:block; color:var(--rn-muted); }
+.rn-mini-progress { display:block; width:min(100%,1140px); height:5px; margin:6px auto 0; accent-color:var(--rn-accent); }
+.rn-mini-status { max-width:1140px; margin:4px auto; }
+html:has(.rn-recording-active) { scroll-padding-bottom:245px; }
+@media (max-width:1023px) {
+  .rn-app .rn-nav { justify-content:space-around; overflow:visible; gap:0; }
+  .rn-app .rn-nav a { flex:1 1 0; min-width:0; padding-inline:0; max-width:155px; }
+  .rn-nav a[data-nav=watch],.rn-nav a[data-nav=library] { display:none; }
+  .rn-mini-player { bottom:calc(64px + env(safe-area-inset-bottom)); }
+}
+@media (max-width:639px) {
+  .rn-hero-art img { max-height:260px; }
+  .rn-hero .rn-actions { margin-top:10px; }
+  .rn-mini-player { padding-inline:8px; }
+  .rn-mini-info { flex-basis:100%; }
+  .rn-mini-inner .rn-btn { flex:1; }
+}
+@media (max-width:380px) and (max-height:650px) {
+  .rn-hero-art img { max-height:148px; }
+}
+@media (min-width:640px) {
+  .rn-study-links { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+.rn-app.rn-mini-player { min-height:0; display:block; background:var(--rn-surface); }
+.rn-chalisa-reader .rn-mantra span { display:block; }
+.rn-track-art { max-width:360px; margin-block:0 8px; }
+.rn-library-shelves { margin-block:16px; }
+.rn-library-shelves .rn-btn { text-align:center; }
+@media(max-width:639px) {
+  .rn-hero .rn-hero-intro { font-size:1rem; margin-block:8px; }
+  .rn-hero .rn-actions { margin-block:10px 4px; }
+}
+@media (min-width:375px) and (max-width:639px) and (min-height:925px) {
+  .rn-hero-art img { width:min(100%,330px); max-height:none; margin-inline:auto; aspect-ratio:4/5; }
 }

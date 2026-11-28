@@ -16,10 +16,10 @@ const record = z.object({
   id: z.string().regex(/^RN\d{3}$/), title: z.string().min(1), author: z.string().nullable(),
   category: z.string().min(1), kind: z.enum(["book", "booklet", "prayer", "section", "set"]),
   source: z.string().nullable(), sourceUrl: https.nullable(), pdfUrl: https.nullable(),
-  language: z.string().nullable(), verificationStatus: z.enum(["catalogue", "third-party-pdf-catalogue", "text-catalogue", "pdf-indexed", "print-catalogue-only", "unverified"]),
+  language: z.string().nullable(), verificationStatus: z.enum(["catalogue", "third-party-pdf-catalogue", "text-catalogue", "pdf-indexed", "item-html", "print-catalogue-only", "unverified"]),
   reviewedOn: z.iso.date(), publish: z.boolean(), edition: z.string().nullable(), translator: z.string().nullable(),
   description: z.string().min(1).optional(), alternateTitles: z.array(z.string()).optional(),
-  rightsEvidenceUrl: https.optional(), reviewer: z.string().min(1).optional(),
+  rights: z.string().optional(), rightsEvidenceUrl: https.optional(), reviewer: z.string().min(1).optional(),
   pageCount: z.number().int().positive().optional(), checksum: z.string().regex(/^[a-f0-9]{64}$/i).optional(),
   pdfCheckedOn: z.iso.date().optional(),
 });
@@ -37,21 +37,24 @@ export function libraryCatalogue(inventory) {
     const author = item.author?.replace(/; R\. T\. H\. Griffith \(translator\)$/, "");
     const translator = item.translator ?? (item.id === "RN002" ? "R. T. H. Griffith" : null);
     const printOnly = item.verificationStatus === "print-catalogue-only";
+    const listing = ["catalogue", "third-party-pdf-catalogue", "text-catalogue"].includes(item.verificationStatus);
     return [{
       id: item.id, slug: slugify(item.title) + "-" + item.id.toLowerCase(), title: item.title,
       author, translator, edition: item.edition, description: item.description,
       alternateTitles: item.alternateTitles ?? [], category: category[0], language: item.language,
       kind: item.kind === "book" && /\(set\)$/i.test(item.title) ? "set" : item.kind,
       source: item.source, sourceUrl: item.sourceUrl, checkedOn: item.reviewedOn,
-      access: !item.sourceUrl ? "pending" : printOnly ? "print" : item.pdfCheckedOn && item.pdfUrl ? "download" : "source",
-      format: item.pdfUrl || printOnly ? "PDF source" : item.verificationStatus === "text-catalogue" ? "Online text index" : item.sourceUrl ? "Source listing" : null,
+      access: !item.sourceUrl ? "pending" : printOnly ? "print" : item.pdfCheckedOn && item.pdfUrl ? "download" : listing ? "listing" : "source",
+      format: printOnly ? "Print listing" : item.pdfCheckedOn && item.pdfUrl ? "Verified PDF" : item.verificationStatus === "item-html" ? "Online reading" : item.verificationStatus === "pdf-indexed" ? "Archive PDF source" : item.sourceUrl ? "Source listing" : null,
       downloadUrl: !printOnly && item.pdfCheckedOn ? item.pdfUrl : null,
-      pageCount: item.pageCount, rightsEvidenceUrl: item.rightsEvidenceUrl, reviewer: item.reviewer,
+      pageCount: item.pageCount, rights: item.rights, rightsEvidenceUrl: item.rightsEvidenceUrl, reviewer: item.reviewer,
     }];
   });
 }
 
+export function isReading(book) { return book.access === "source" || book.access === "download"; }
+
 export function libraryRoutes(books) {
   const present = new Set(books.map(({ category }) => category));
-  return ["library", "library/editorial-policy", ...categories.filter(([id]) => present.has(id)).map(([id]) => "library/" + id), ...books.map(({ slug }) => "library/book/" + slug)];
+  return ["library", "library/bibliography", "library/source-listings", "library/editorial-policy", ...categories.filter(([id]) => present.has(id)).map(([id]) => "library/" + id), ...books.map(({ slug }) => "library/book/" + slug)];
 }

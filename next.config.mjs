@@ -7,7 +7,7 @@ const policy = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "connect-src 'self'" + (development ? " ws:" : ""),
-  "media-src 'self' blob: https://www.sanatan.org https://divinechants.org https://sairhythms.sathyasai.org https://d1qsxla1p9s5sy.cloudfront.net https://wahiduddin.net",
+  "media-src 'self' blob:",
   "frame-src https://www.youtube-nocookie.com",
   "object-src 'none'",
   "base-uri 'self'",
@@ -18,7 +18,10 @@ const policy = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  env: { NEXT_PUBLIC_RAMA_BUILD: development ? "local-dev" : randomUUID() },
+  env: {
+    NEXT_PUBLIC_RAMA_BUILD: development ? "local-dev" : randomUUID(),
+    NEXT_PUBLIC_RAMA_EDITORIAL_PREVIEW: development || process.env.RAMA_EDITORIAL_PREVIEW === "1" ? "1" : "0",
+  },
   async headers() {
     return [
       { source: "/ramanama/:path*", headers: [
