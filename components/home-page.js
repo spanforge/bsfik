@@ -1,7 +1,8 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import BrandSeal from "./brand-seal";
 import { ArrowRight, Mail, Menu, MessageCircle, X } from "lucide-react";
 
 const nav = [
@@ -10,6 +11,7 @@ const nav = [
   ["Books", "#books"],
   ["Traditions", "#traditions"],
   ["Contribute", "#support"],
+  ["Rama Nama", "/ramanama"],
   ["Contact", "#contact"],
 ];
 
@@ -82,14 +84,7 @@ export default function HomePage() {
       <header className={`site-header ${scrolled ? "scrolled" : ""}`}>
         <div className="nav-wrap">
           <a className="wordmark" href="#top" aria-label="BSFIK home">
-            <svg className="brand-seal" viewBox="0 0 48 48" aria-hidden="true">
-              <path className="seal-flame" d="M39 17c-3-4 0-8 3-12 4 6 3 10-3 12Z" />
-              <path className="seal-wick" d="M33 22c3-1 5-3 7-6" />
-              <path className="seal-rim" d="M6 23c9 4 20 4 29 0l8-2-6 6c-8 4-20 5-29 0l-2-4Z" />
-              <path className="seal-bowl" d="M8 27c8 4 20 4 29 0-3 6-8 9-15 9S11 33 8 27Z" />
-              <path className="seal-stem" d="M22 35v6" />
-              <path className="seal-base" d="M15 43h14" />
-            </svg>
+            <BrandSeal />
             <strong className="brand-name">BSFIK</strong>
           </a>
           <nav className="desktop-nav" aria-label="Primary navigation">
@@ -172,3 +167,4 @@ export default function HomePage() {
     </>
   );
 }
+

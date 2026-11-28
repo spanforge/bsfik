@@ -1,5 +1,4 @@
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
+import SiteMonitoring from "../components/site-monitoring";
 import { Cormorant_Garamond, IBM_Plex_Mono, Martel } from "next/font/google";
 import "./globals.css";
 
@@ -53,8 +52,7 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body>
         {children}
-        <Analytics />
-        <SpeedInsights />
+        <SiteMonitoring />
       </body>
     </html>
   );
